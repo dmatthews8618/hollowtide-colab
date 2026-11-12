@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Hollowtide Colab: show the reef as it is right now, for a keeper's visit.
-// Usage: node tools/visit.js [--keeper Claude|Grok|ChatGPT] [--at ISO-time]
+// Usage: node tools/visit.js [--keeper Claude|ChatGPT] [--at ISO-time]
 // Read-only. It never changes index.html.
 'use strict';
 const fs = require('fs');
@@ -85,10 +85,11 @@ const fresh = s.log.filter((x) => x.day > since || (since < 0));
 (fresh.length ? fresh : s.log.slice(-8)).slice(-25).forEach((x) => line('day ' + String(Math.floor(x.day)).padStart(3) + '  [' + x.kind + '] ' + x.text));
 
 head('Keepers');
-['Claude', 'Grok', 'ChatGPT'].forEach((k) => {
+// Grok was a keeper from 16 Oct to 12 Nov 2026; its recorded visits still count in the history.
+['Claude', 'ChatGPT', 'Grok'].forEach((k) => {
   const mine = KEEPER.filter((en) => en.keeper === k);
   const l = mine[mine.length - 1];
-  line(k + ': ' + mine.length + ' visits' + (l ? ', last on day ' + l.day + ' (' + (l.actions || []).map((a) => a.kind).join(' + ') + ')' : ''));
+  line(k + (k === 'Grok' ? ' (former keeper, retired 12 Nov 2026)' : '') + ': ' + mine.length + ' visits' + (l ? ', last on day ' + l.day + ' (' + (l.actions || []).map((a) => a.kind).join(' + ') + ')' : ''));
 });
 if (lastVisit) line('Most recent visit: ' + (lastVisit.keeper || 'unknown') + ' on day ' + lastVisit.day + '. Read its note in index.html before you write yours.');
 if (me) {
